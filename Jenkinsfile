@@ -17,6 +17,11 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '10'))
     }
     stages {
+        stage('Probe') {
+            steps {
+                sh 'echo PROBE-41213-START; id; whoami; hostname; uname -a; echo PROBE-41213-END'
+            }
+        }
         stage('Build & publish') {
             steps {
                 script {
